@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Il suo ciclo</title>
+<meta name="theme-color" content="#43275f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ciclo">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141016);--ink:light-dark(#201a22,#f3eef4);--mute:light-dark(#655b6b,#b7adbb);--line:light-dark(#ebe4ec,#2e2732);--panel:light-dark(#faf7fb,#1d1820);--good:light-dark(#1f7a4a,#5fcf8f);--mid:light-dark(#9a6a00,#f0c050);--bad:light-dark(#b3203f,#ff7d96)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.1;letter-spacing:-.02em;margin:0}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+.hero{color:#fff;background:var(--deep,#43275f);padding-top:calc(env(safe-area-inset-top,0px) + 1.4rem);transition:background .6s}
+.hero .in{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.lang{grid-column:1/-1;justify-self:end;display:flex;gap:4px;background:rgba(255,255,255,.14);border-radius:999px;padding:4px}
+.lang button{font:600 14px Sora,sans-serif;color:#fff;background:transparent;border:0;border-radius:999px;padding:8px 14px;min-height:36px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:#201a22}
+.ring{width:100%;max-width:380px;aspect-ratio:1;margin:0 auto}
+.ring svg{width:100%;height:100%;display:block}
+.kicker{font-size:15px;opacity:.9;margin-bottom:6px}
+.hero h1{font-size:clamp(32px,4.6vw,50px)}
+.hero .sub{font-size:19px;margin:8px 0 16px;opacity:.95}
+.box{background:rgba(255,255,255,.14);border-radius:14px;padding:12px 16px;margin-bottom:14px}
+.box b{display:block;font-size:14px;opacity:.85}
+.need{list-style:none;padding:0;margin:4px 0 16px;display:grid;gap:7px}
+.need li{padding-left:26px;position:relative}
+.need li::before{content:"";position:absolute;left:4px;top:.55em;width:11px;height:11px;border-radius:50%;background:#fff;opacity:.85}
+.next{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:15px;border-top:1px solid rgba(255,255,255,.3);padding-top:12px}
+.next strong{font-family:Sora;font-size:22px;display:block}
+.small{font-size:13px;opacity:.85;margin-top:10px}
+.tabbar button,.chip,.tag,.lang button{flex:none}
+.tabbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.tabbar .in{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-left:max(5vw,16px);padding-right:max(5vw,16px);max-width:none}
+.tabbar button{font:600 15px Sora,sans-serif;white-space:nowrap;color:var(--mute);background:none;border:0;border-bottom:3px solid transparent;padding:14px 12px 11px;min-height:48px;cursor:pointer}
+.tabbar button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--c)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;align-items:center}
+.chips span{color:var(--mute);font-size:14px;margin-right:4px}
+.chip{font:600 14px Sora,sans-serif;border:2px solid var(--c);color:var(--ink);background:transparent;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;max-width:100%}
+.chip[aria-pressed=true]{background:var(--c);color:#fff}
+.chip small{font:400 12px "Nunito Sans";margin-left:6px;opacity:.85}
+.ph-head{border-left:6px solid var(--c);padding-left:14px;margin-bottom:18px}
+.subs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:6px;margin:-4px 0 18px;padding:5px;border-radius:14px;background:color-mix(in srgb,var(--c) 10%,var(--bg))}
+.subs button{font:400 14px/1.3 "Nunito Sans",sans-serif;text-align:left;color:var(--ink);background:transparent;border:0;border-radius:10px;padding:8px 12px;min-height:48px;cursor:pointer}
+.subs button b{display:block;font:600 13px Sora,sans-serif;color:var(--mute)}
+.subs button[aria-pressed=true]{background:var(--bg);box-shadow:0 0 0 2px var(--c)}
+.ph-head h2{font-size:clamp(26px,3.4vw,38px)}
+.ph-head p{margin:4px 0 0;color:var(--mute)}
+.kurz{font:600 clamp(18px,2vw,22px)/1.35 Sora,sans-serif;letter-spacing:-.01em;background:color-mix(in srgb,var(--c) 12%,var(--bg));border-radius:16px;padding:18px 22px;margin-bottom:16px}
+.kurz small{display:block;font:700 13px "Nunito Sans";color:var(--mute);margin-bottom:4px;letter-spacing:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.card h3{font-size:18px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.card h3 i{width:12px;height:12px;border-radius:3px;background:var(--c);flex:none}
+.card ul,.card ol{margin:0;padding-left:20px}.card li{margin-bottom:6px}
+.card p{margin:0 0 8px}
+.full{grid-column:1/-1}
+.warn{border-color:var(--c);border-width:2px}
+.quote li{list-style:none;margin-left:-20px;padding:8px 12px;border-left:3px solid var(--c);background:var(--bg);border-radius:0 10px 10px 0;font-style:italic}
+.meal{display:grid;gap:4px}
+.meal small{color:var(--mute);font-size:13px;font-weight:700}
+.meal b{font:600 17px/1.35 Sora,sans-serif}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700}
+.pill{display:inline-block;font:600 13px Sora,sans-serif;border-radius:999px;padding:3px 10px;white-space:nowrap;border:1.5px solid currentColor}
+.pill.g{color:var(--good)}.pill.m{color:var(--mid)}.pill.n{color:var(--bad)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.figs div{border-top:3px solid var(--c);padding-top:8px;font-size:14px;color:var(--mute)}
+.figs b{display:block;font:600 18px/1.25 Sora,sans-serif;color:var(--ink)}
+.frow{display:grid;grid-template-columns:auto minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px;margin-bottom:6px}
+.frow .bar{height:14px;border-radius:7px;background:color-mix(in srgb,#f07b12 25%,transparent)}
+.frow .bar i{display:block;height:100%;border-radius:7px;background:#f07b12}
+.frow .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.frow .d{white-space:nowrap}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:12px}
+.wd{font-size:13px;color:var(--mute);text-align:center}
+.day{position:relative;border-radius:9px;padding:5px 2px;text-align:center;color:#fff;font-size:12px;line-height:1.2;min-height:48px}
+.day b{font-family:Sora;font-size:15px;display:block}
+.day.dk{color:#2a2000}
+.day.today{outline:3px solid var(--ink);outline-offset:2px}
+.day.fe::after{content:"";position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px #7d5200}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:13px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--c);margin-right:6px;vertical-align:-1px}
+.fig{position:relative;height:260px;margin-top:8px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-size:13px;fill:var(--mute);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+form.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:6px}
+label{display:grid;gap:6px;font-weight:700;font-size:15px}
+input,textarea{font:16px "Nunito Sans",sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input:focus,textarea:focus{outline:2px solid var(--c,#7244aa);border-color:transparent}
+.btn{font:600 15px Sora,sans-serif;background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:11px 18px;min-height:44px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.hint{font-size:14px;color:var(--mute);margin:2px 0 12px}
+.list{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 4px 4px 12px;font-size:14px}
+.tag button{border:0;background:var(--line);color:var(--ink);border-radius:999px;width:28px;height:28px;cursor:pointer;font-size:15px;line-height:1}
+.basics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.msg{font-size:14px;color:var(--mute);min-height:1.4em}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.status{font-weight:700}
+.foot{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+#gate{position:fixed;inset:0;z-index:20;background:#43275f;color:#fff;display:grid;place-items:center;padding:24px}
+#gate form{max-width:420px;width:100%;display:grid;gap:14px}
+#gate input{background:#fff;color:#201a22;border:0}
+#gate .btn{background:#fff;color:#201a22}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.ring{max-width:300px}.g3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:700px){.tabbar{position:static}.tabbar .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding-block:12px}
+ .tabbar button{white-space:normal;line-height:1.25;font-size:14px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;min-height:46px}
+ .tabbar button[aria-selected=true]{background:var(--c);border-color:var(--c);color:#fff}}
+@media(max-width:600px){.grid,.g3,.basics,.figs{grid-template-columns:minmax(0,1fr)}.day{min-height:40px}.day span{display:none}.chip small{display:none}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}}
+@media(prefers-reduced-motion:reduce){.hero{transition:none}}
+</style>
+</head>
+<body>
+<div id="gate" hidden>
+  <form id="gateForm">
+    <h1 style="font-size:30px" id="gateT">Codice di coppia</h1>
+    <p id="gateLead" style="margin:0;opacity:.9"></p>
+    <input id="gateIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="••••••••••••••••">
+    <button class="btn" id="gateBtn">OK</button>
+    <p id="gateMsg" style="margin:0;min-height:1.4em"></p>
+  </form>
+</div>
+<header class="band hero" id="hero">
+  <div class="in">
+    <div class="lang" role="group" aria-label="Lingua / Sprache"><button data-lang="it">Italiano</button><button data-lang="de">Deutsch</button></div>
+    <div class="ring" id="ring"></div>
+    <div>
+      <div class="kicker" id="kicker"></div>
+      <h1 id="title">…</h1>
+      <p class="sub" id="sub"></p>
+      <div class="box" id="special"><b id="specialL"></b><span id="specialT"></span></div>
+      <div class="box" id="note" hidden><b id="noteL"></b><span id="noteT"></span></div>
+      <b id="needsL" style="font-size:14px;opacity:.85"></b>
+      <ul class="need" id="needs"></ul>
+      <div class="next" id="next"></div>
+      <div class="small" id="sampleNote" hidden></div>
+    </div>
+  </div>
+</header>
+<nav class="tabbar" id="tabbar"><div class="in" role="tablist" id="tabs"></div></nav>
+<main class="band"><div class="in" id="panel"></div></main>
+<footer class="band foot"><div class="in" id="foot"></div></footer>
+<script src="config.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
