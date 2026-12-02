@@ -1,0 +1,46 @@
+name: Tägliche Erinnerung
+
+on:
+  schedule:
+    # Zeiten in UTC. Je zwei Einträge decken Sommer- und Winterzeit ab; das Skript sendet nur einmal pro Tag.
+    - cron: '45 15,16 * * 1-4'   # Mo–Do 17:45
+    - cron: '0 13,14 * * 5'      # Fr 15:00
+    - cron: '0 9,10 * * 0,6'     # Sa/So 11:00
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Jetzt sofort senden (Test)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - run: node scripts/send-push.js
+        env:
+          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+          FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
+          COUPLE_CODE: ${{ secrets.COUPLE_CODE }}
+          VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          APP_URL: ${{ secrets.APP_URL }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force }}
+      # GitHub pausiert geplante Abläufe nach 60 Tagen ohne Änderung. Ein leerer Eintrag pro Monat verhindert das.
+      - name: Wach halten
+        if: github.event_name == 'schedule'
+        run: |
+          if [ $(( $(date +%s) - $(git log -1 --format=%ct) )) -gt 2592000 ]; then
+            git config user.name "zyklus-bot"
+            git config user.email "zyklus-bot@users.noreply.github.com"
+            git commit --allow-empty -m "wach halten"
+            git push
+          fi
