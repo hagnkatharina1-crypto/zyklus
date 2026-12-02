@@ -1,7 +1,7 @@
 // Wird von GitHub Actions zu den Erinnerungszeiten gestartet und schickt die Tages-Benachrichtigung.
 import webpush from 'web-push';
-import { CYCLE_CONTENT as C } from '../docs/content.js';
-import { makeCycle, parse, GOF } from '../docs/cycle.js';
+import { CYCLE_CONTENT as C } from '../content.js';
+import { makeCycle, parse, GOF } from '../cycle.js';
 
 const { FIREBASE_PROJECT_ID, FIREBASE_API_KEY, COUPLE_CODE, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, APP_URL, FORCE } = process.env;
 for (const [k, v] of Object.entries({ FIREBASE_PROJECT_ID, FIREBASE_API_KEY, COUPLE_CODE, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, APP_URL })) {
